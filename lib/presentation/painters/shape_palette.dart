@@ -10,6 +10,7 @@ abstract final class ShapePalette {
     // Lekkie przyciemnienie z głębokością, żeby sąsiednie pierścienie
     // o tej samej liczbie boków nie zlewały się w jedno.
     final value = (0.95 - 0.1 * depth).clamp(0.45, 0.95).toDouble();
-    return HSVColor.fromAHSV(1, hue, 0.65, value).toColor();
+    final saturation = 0.65;
+    return HSVColor.fromAHSV(1, hue, saturation, value).toColor();
   }
 }

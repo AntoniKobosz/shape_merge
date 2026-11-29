@@ -2,17 +2,17 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:shape_merge/core/constants/game_constants.dart';
-import 'package:shape_merge/domain/models/shape_entity.dart';
 import 'package:shape_merge/presentation/painters/shape_renderer.dart';
+import 'package:shape_merge/domain/simulations/shape_simulation.dart';
 
 /// Rysuje arenę w jednostkach świata, skalując do rozmiaru widgetu.
 /// Odświeża się przy każdej zmianie [time] (przez `repaint`), bez
 /// przebudowywania drzewa widgetów.
 class ArenaPainter extends CustomPainter {
-  ArenaPainter({required this.shapes, required this.time})
-      : super(repaint: time);
+  ArenaPainter({required this.simulation, required this.time})
+    : super(repaint: time);
 
-  final List<ShapeEntity> shapes;
+  final ShapeSimulation simulation;
   final ValueListenable<double> time;
 
   @override
@@ -39,7 +39,7 @@ class ArenaPainter extends CustomPainter {
     );
 
     final t = time.value;
-    for (final shape in shapes) {
+    for (final shape in simulation.shapes) {
       ShapeRenderer.paint(canvas, shape, t);
     }
 
@@ -48,5 +48,5 @@ class ArenaPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(ArenaPainter oldDelegate) =>
-      !identical(oldDelegate.shapes, shapes);
+      !identical(oldDelegate.simulation, simulation);
 }

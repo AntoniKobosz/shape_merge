@@ -8,10 +8,7 @@ import 'package:shape_merge/presentation/screens/settings_screen.dart';
 final GoRouter appRouter = GoRouter(
   initialLocation: '/game',
   routes: [
-    GoRoute(
-      path: '/game',
-      builder: (context, state) => const GameScreen(),
-    ),
+    GoRoute(path: '/game', builder: (context, state) => const GameScreen()),
     GoRoute(
       path: '/settings',
       builder: (context, state) => const SettingsScreen(),

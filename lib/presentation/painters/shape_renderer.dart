@@ -26,18 +26,21 @@ abstract final class ShapeRenderer {
       final omega =
           GameConstants.baseAngularSpeed *
           math.pow(GameConstants.ringSpeedFactor, ring);
-      final direction =
-          (GameConstants.alternateRingDirection && ring.isOdd) ? -1.0 : 1.0;
+      final direction = (GameConstants.alternateRingDirection && ring.isOdd)
+          ? -1.0
+          : 1.0;
       final rotation = phase + ring * 0.5 + direction * omega * time;
 
       final path = _polygon(sides, radius, rotation);
       final color = ShapePalette.forSides(sides, depth: ring);
+      final alpha =
+          GameConstants.shapeAlpha * math.exp(-0.5 * (level.ringCount- 1 - ring));
 
       canvas.drawPath(
         path,
         Paint()
           ..style = PaintingStyle.fill
-          ..color = color.withValues(alpha: 0.28),
+          ..color = color.withValues(alpha: alpha),
       );
       canvas.drawPath(
         path,
