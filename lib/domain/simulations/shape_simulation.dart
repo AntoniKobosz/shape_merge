@@ -22,8 +22,7 @@ class ShapeSimulation {
   /// Figury do oglądania wyglądu (poziomy 1-21). Do wymiany na pustą
   /// symulację, gdy powstanie sklep.
   factory ShapeSimulation.demo({math.Random? random}) {
-    // const levels = [1, 2, 4, 6, 9, 10, 11, 30, 60, 90, 180, ];
-    const levels = [1];
+    const levels = [1, 2, 4, 6, 9, 10, 11, 30, 60, 90, 180, ];
     return ShapeSimulation(
       random: random,
       shapes: [
@@ -63,11 +62,6 @@ class ShapeSimulation {
   List<ShapeEntity> get shapes => _shapes;
   int get nextId => _nextId;
 
-  // StepResult step(double dt) {
-  //   final result = stepShapes(_shapes, dt);
-  //   _shapes = result.shapes;
-  //   return result;
-  // }
   StepResult step(double dt) {
     final wallHits = <ShapeLevel>[];
     final merges = <ShapeLevel>[];
